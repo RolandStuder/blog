@@ -248,9 +248,15 @@ sup {
 /* Links */
 a {
     color: var(--color-secondary);
-    display: inline-block;
     font-weight: bold;
     text-decoration: none;
+}
+
+/* Navigation links stay in one piece; links in running text wrap like words */
+footer a,
+header a,
+nav a {
+    display: inline-block;
 }
 
 a:hover {
