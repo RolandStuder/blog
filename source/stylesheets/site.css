@@ -253,6 +253,12 @@ a {
     text-decoration: none;
 }
 
+/* Links in running text flow and wrap with the words around them */
+main p a,
+main li a {
+    display: inline;
+}
+
 a:hover {
     filter: brightness(var(--hover-brightness));
     text-decoration: underline;
