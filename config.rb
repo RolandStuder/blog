@@ -90,7 +90,48 @@ helpers do
     base = File.basename(article.source_file).sub(/\..*\z/, '')
     sitemap.find_resource_by_path("/posts/#{base}.css")
   end
+
+  # The page's date as shown above the title, e.g. "29. 11. 2026"
+  def page_date
+    date = current_page.data.date
+    Date.parse(date.to_s).strftime('%e. %_m. %Y') if date
+  end
+
+  # Posts can belong to a series (front matter `series: helvetic-ruby`), see below.
+  # Newest first.
+  SERIES_TITLES = { "helvetic-ruby" => "Helvetic Ruby" }
+
+  def series_title(series)
+    SERIES_TITLES.fetch(series, series)
+  end
+
+  def series_articles(series)
+    blog(:blog).articles.select { |a| a.data.series == series }.sort_by(&:date).reverse
+  end
 end
+
+# Series: posts with `series: <name>` in their front matter use the layout
+# source/layouts/series/<name>.erb when there is one. A series layout wraps the
+# main layout (wrap_layout) and can fill its slots: `content_for :head` for
+# stylesheets, `content_for :title` to replace the title block (date and title),
+# `content_for :avatar` with the path of another avatar picture.
+class SeriesLayouts
+  def initialize(app)
+    @app = app
+  end
+
+  def manipulate_resource_list(resources)
+    resources.each do |resource|
+      series = resource.data["series"]
+      next unless series
+      layout = "series/#{series}"
+      next unless File.exist?(File.join(@app.source_dir, "layouts", "#{layout}.erb"))
+      resource.add_metadata(options: { layout: layout })
+    end
+  end
+end
+
+app.sitemap.register_resource_list_manipulator(:series_layouts, SeriesLayouts.new(app))
 
 # Build-specific configuration
 # https://middlemanapp.com/advanced/configuration/#environment-specific-settings
