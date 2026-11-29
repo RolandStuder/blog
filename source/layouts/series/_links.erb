@@ -1,0 +1,20 @@
+<aside class="series" aria-label="<%= series_title(series) %> on this blog">
+  <p class="series-heading"><%= series_title(series) %> on this blog</p>
+  <ol>
+    <% series_articles(series).each do |a| %>
+      <li>
+        <% if a == current_article %>
+          <span class="series-item" aria-current="page">
+            <span class="series-year"><%= a.date.year %></span>
+            <span class="series-name"><%= a.title %></span>
+          </span>
+        <% else %>
+          <a class="series-item" href="<%= a.url %>">
+            <span class="series-year"><%= a.date.year %></span>
+            <span class="series-name"><%= a.title %></span>
+          </a>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</aside>

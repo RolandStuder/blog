@@ -4,6 +4,7 @@ date: 2025-05-25
 tags: [switzerland, conference, ruby, rails]
 published: true
 chat_gpt: none
+series: helvetic-ruby
 ---
 
 I got to enjoy another delightful [helvetic ruby](https://helvetic-ruby.ch) conference this year. This year we went to Geneva.

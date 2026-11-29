@@ -12,6 +12,7 @@
     <% if (css = article_stylesheet) %>
       <link rel="stylesheet" type="text/css" href="<%= css.url %>">
     <% end %>
+    <%= yield_content :head %>
 
     <style type="text/css">
       <%= Rouge::Themes::Github.render(:scope => '.highlight') %>
@@ -19,12 +20,14 @@
   </head>
   <body>
     <main id="main" role="main">
-      <% if current_page.data.date %>
-        <div class="date">
-            <%= Date.parse(current_page.data.date.to_s).strftime('%e. %_m. %Y') %>
-        </div>
+      <% if content_for?(:title) %>
+        <%= yield_content :title %>
+      <% else %>
+        <% if (date = page_date) %>
+          <div class="date"><%= date %></div>
+        <% end %>
+        <h1 class="main-title"><%= current_page.data.title %></h1>
       <% end %>
-      <h1 class="main-title"><%= current_page.data.title %></h1>
       <%= yield %>
       <% if current_page.data.chat_gpt == "revision" %>
         <p><small>
@@ -34,7 +37,7 @@
     </main>
     <header>
       <a href="/" title="">
-        <img src="/images/avatar.png" class="avatar">
+        <img src="<%= content_for?(:avatar) ? yield_content(:avatar).strip : "/images/avatar.png" %>" class="avatar">
         <div class="name">Roland Studer</div>
       </a>
     </header><!-- /header -->

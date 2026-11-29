@@ -4,6 +4,7 @@ date: 2024-05-23
 tags: [switzerland, conference, ruby, rails]
 published: true
 chat_gpt: none
+series: helvetic-ruby
 ---
 
 Another [helvetic ruby](https://helvetic-ruby.ch) conference after just six month, how lucky we are!

@@ -1,0 +1,23 @@
+<%# Helvetic Ruby posts: the knitted conference gem beside the title with my knitted avatar in front of it, the knitted avatar in the footer too, links to every year at the end. %>
+<% content_for :head do %>
+  <link rel="stylesheet" type="text/css" href="/stylesheets/series/helvetic-ruby.css">
+<% end %>
+<% content_for :avatar do %>/images/avatar-knitted.svg<% end %>
+<% content_for :title do %>
+  <div class="series-title">
+    <div>
+      <h1 class="main-title"><%= current_page.data.title %></h1>
+      <% if (date = page_date) %>
+        <div class="date"><%= date %></div>
+      <% end %>
+    </div>
+    <div class="series-art">
+      <img class="series-gem" src="/images/series/helvetic-ruby-gem.svg" alt="" width="204" height="320">
+      <img class="series-avatar" src="/images/avatar-knitted.svg" alt="" width="192" height="200">
+    </div>
+  </div>
+<% end %>
+<% wrap_layout :layout do %>
+  <%= yield %>
+  <%= partial "layouts/series/links", locals: { series: "helvetic-ruby" } %>
+<% end %>

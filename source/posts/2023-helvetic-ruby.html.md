@@ -4,6 +4,7 @@ date: 2023-11-30
 tags: [switzerland, conference, ruby, rails]
 published: true
 chat_gpt: none
+series: helvetic-ruby
 ---
 
 What a wonderful conference! I participated the first instance of [Helvetic Ruby](https://helvetic-ruby.ch/2023) in my home city of Bern.
